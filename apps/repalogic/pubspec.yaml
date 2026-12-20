@@ -1,0 +1,35 @@
+name: repalogic
+description: TYRIOS Field Sales Lite
+version: 1.0.0+1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  connectivity_plus: ^7.3.2
+  core:
+  core_network:
+  core_storage:
+  core_ui:
+  feature_auth:
+  feature_leads:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.4
+  flutter_secure_storage: ^11.2.0
+  get_it: ^9.3.0
+  go_router: ^18.2.1
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mock_api:
+  shelf: ^1.4.3
+  sqflite_common_ffi: ^2.4.8
+
+flutter:
+  default-flavor: dev
+  uses-material-design: true
