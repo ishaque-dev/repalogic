@@ -1,0 +1,30 @@
+name: feature_leads
+description: Lead list, lead form, offline cache and sync.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  bloc_concurrency: ^0.3.2
+  core:
+  core_network:
+  core_storage:
+  core_ui:
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.4
+  fpdart: ^1.2.0
+  material_ui: ^1.1.0
+  sqflite: ^2.4.8
+
+dev_dependencies:
+  bloc_test: ^10.0.2
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
+  sqflite_common_ffi: ^2.4.8
