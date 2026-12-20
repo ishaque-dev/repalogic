@@ -1,0 +1,20 @@
+name: core_network
+description: Dio client, token refresh, connectivity and API error mapping.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  connectivity_plus: ^7.3.2
+  core:
+  dio: ^5.11.1
+  dio_smart_retry: ^7.0.1
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

@@ -1,0 +1,21 @@
+name: core_storage
+description: SQLite tables for cached leads and queued changes, and secure token storage.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  core:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  path: ^1.9.1
+  sqflite: ^2.4.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  sqflite_common_ffi: ^2.4.8
