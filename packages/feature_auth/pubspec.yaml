@@ -1,0 +1,26 @@
+name: feature_auth
+description: Sign-in, session and sign-out.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  core:
+  core_network:
+  core_ui:
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.4
+  fpdart: ^1.2.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  bloc_test: ^10.0.2
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
