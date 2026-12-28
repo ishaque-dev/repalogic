@@ -82,6 +82,24 @@ void main() {
       expect(result.isRight(), isTrue);
     });
 
+    test('a rep cannot reopen a Won lead', () async {
+      await seed(testLeadModel(status: LeadStatus.won));
+      final Either<Failure, LeadEntity> result = await repo.saveLead(
+        request: testRequest(id: 'lead-1', status: LeadStatus.newLead),
+      );
+      expect(failureOf(result), isA<ForbiddenFailure>());
+      expect(await localDs.countChanges(userId: 'rep1'), 0);
+    });
+
+    test('a manager can reopen a Won lead', () async {
+      session.user = testManager;
+      await seed(testLeadModel(status: LeadStatus.won));
+      final Either<Failure, LeadEntity> result = await repo.saveLead(
+        request: testRequest(id: 'lead-1', status: LeadStatus.newLead),
+      );
+      expect(result.toNullable()?.status, LeadStatus.newLead);
+    });
+
     test("a rep cannot edit another rep's lead", () async {
       await seed(testLeadModel(assignedTo: 'rep2'));
       final Either<Failure, LeadEntity> result = await repo.saveLead(

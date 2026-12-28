@@ -153,6 +153,9 @@ class MockApi {
       );
     }
 
+    // after the version check, so a conflict stays a 409
+    if (changesStatus && !_canSetStatus(user, lead.status)) return _forbidden();
+
     final MockLead edited = lead.edited(
       name: name,
       company: company,

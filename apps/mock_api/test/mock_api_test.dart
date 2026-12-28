@@ -182,6 +182,28 @@ void main() {
     expect(created, 403);
   });
 
+  test('only a manager can reopen a closed lead', () async {
+    Future<int> edit(
+      String user, {
+      required int version,
+      required String status,
+    }) async {
+      final (int code, _Json _) = await send(
+        'PATCH',
+        '/leads/$_rep1Lead',
+        body: <String, Object?>{'version': version, 'status': status},
+        token: await signIn(user),
+      );
+      return code;
+    }
+
+    expect(await edit('manager', version: 1, status: 'won'), 200);
+    expect(await edit('rep1', version: 2, status: 'new'), 403);
+    // an old version is still a conflict
+    expect(await edit('rep1', version: 1, status: 'new'), 409);
+    expect(await edit('manager', version: 2, status: 'new'), 200);
+  });
+
   test("a rep cannot edit another rep's lead", () async {
     final (int status, _Json _) = await send(
       'PATCH',

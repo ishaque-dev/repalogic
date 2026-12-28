@@ -10,11 +10,11 @@ enum LeadStatus {
 
   bool get isClosed => this == LeadStatus.won || this == LeadStatus.lost;
 
-  static List<LeadStatus> allowedFor(UserRole role, {LeadStatus? current}) =>
-      values
-          .where(
-            (LeadStatus status) =>
-                !status.isClosed || role.canCloseLeads || status == current,
-          )
-          .toList(growable: false);
+  static List<LeadStatus> allowedFor(UserRole role, {LeadStatus? current}) {
+    if (role.canCloseLeads) return values;
+    if (current != null && current.isClosed) return <LeadStatus>[current];
+    return values
+        .where((LeadStatus status) => !status.isClosed)
+        .toList(growable: false);
+  }
 }

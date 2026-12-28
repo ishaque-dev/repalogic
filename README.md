@@ -227,6 +227,10 @@ only a manager can set Won or Lost, and a rep can only edit their own leads. The
 form hides what is not allowed, but it uses the same rule and is not what
 enforces it. The mock API checks again.
 
+**Assumption:** the brief does not say who can reopen a closed lead. Here only a
+manager can, because otherwise a rep could undo a manager's Won or Lost. A rep
+can still correct the name, company or phone of a closed lead.
+
 ## Bloc or Cubit
 
 - `AuthBloc` and `LeadsBloc` are Blocs: several sources send them events, and
@@ -244,6 +248,11 @@ enforces it. The mock API checks again.
 - Lead list BLoC, sync cubit, and lead form and list widgets.
 - `apps/repalogic/test/offline_sync_test.dart`: the app's own dependencies
   against the mock API, from sign-in to an offline lead reaching the server.
+
+### CI
+
+[GitHub Actions](.github/workflows/ci.yml) analyzes every package and runs all
+the tests on every push.
 
 ## Known limits
 
